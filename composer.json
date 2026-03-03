@@ -1,0 +1,10 @@
+{
+  "name": "local/mvc-auth",
+  "description": "Core PHP + MySQL MVC authentication with email verification and OTP",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}
+
