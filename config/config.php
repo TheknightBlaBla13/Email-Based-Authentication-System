@@ -10,7 +10,7 @@ return [
         'charset' => 'utf8mb4',
     ],
     'app' => [
-    'base_url' => 'http://172.22.128.1/Web_Application_Development/public',
+    'base_url' => 'http://localhost/Web_Application_Development',
     'session_timeout' => 900,
 ],
     'mail' => [

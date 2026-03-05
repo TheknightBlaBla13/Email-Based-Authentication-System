@@ -20,6 +20,12 @@ class EmailVerificationModel
         ]);
     }
 
+    public function deleteAllForUser(int $userId): void
+    {
+        $stmt = $this->db->prepare('DELETE FROM email_verifications WHERE user_id = :user_id');
+        $stmt->execute([':user_id' => $userId]);
+    }
+
     public function findByToken(string $token): ?array
     {
         $stmt = $this->db->prepare('SELECT id, user_id, token, created_at FROM email_verifications WHERE token = :token LIMIT 1');

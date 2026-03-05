@@ -135,7 +135,24 @@ class AuthController extends Controller
         }
 
         if ((int)$user['is_verified'] !== 1) {
-            $this->setFlash('warning', 'Please verify your email before logging in.');
+            $this->emailVerifications->deleteAllForUser((int)$user['id']);
+
+            $token = bin2hex(random_bytes(50));
+            $this->emailVerifications->create((int)$user['id'], $token);
+
+            $verifyUrl = rtrim($this->config['app']['base_url'], '/') . '/verify-email?token=' . urlencode($token);
+            $sent = $this->mailer->send(
+                (string)$user['email'],
+                (string)$user['fullname'],
+                'Verify your email',
+                '<p>You tried to sign in, but your email is not verified yet.</p><p>Please verify your email by clicking this link:</p><p><a href="' . $verifyUrl . '">Verify Email</a></p>'
+            );
+
+            if ($sent) {
+                $this->setFlash('warning', 'Your email is not verified yet. We sent you a new verification link.');
+            } else {
+                $this->setFlash('warning', 'Please verify your email before logging in. (We could not send the verification email — check SMTP settings.)');
+            }
             $this->redirect('login');
         }
 
